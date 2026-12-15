@@ -26,3 +26,9 @@ A standalone, local-first web application. No dependencies, external scripts, ba
 Local storage is device/browser/origin-specific and not encrypted. Masking balances is visual privacy only. Back up regularly, keep exports private, and avoid clearing site data. No automatic syncing, alerts, bank reconciliation, or scheduled payments. The app does not enforce fund restrictions or prevent all overdrafts. Opening balances are a snapshot; record only transactions not already included. Review the provisional SSS and PhilHealth budget amounts yourself.
 
 V2 backups are not compatible with v1. Preserve the original v1 export if you need to roll back. Existing v1 interest entries remain recorded as income; new interest entries should use the dedicated type. The original expense categories and transactions are preserved. The private setup is not part of the public release.
+
+## v2.1 — Balance reconciliation
+
+In Accounts, choose Reconcile on an account (including Cash on hand). Enter the actual balance today, review the difference, and confirm the adjustment. Matching balances need no adjustment. Record known missing transactions first. Adjustments update balances and appear in transaction history, JSON backups, CSV exports, and the analytics cash-flow adjustment line, without changing personal spending or salary totals. To correct an erroneous adjustment, delete that adjustment and reconcile again. The reconciliation form reveals the selected balance only when explicitly opened and closes on leaving Accounts. It is not an encryption feature.
+
+Before upgrading, export a private JSON backup. Keep the same GitHub Pages URL; the browser storage key is unchanged. Do not reimport the initial setup if you already have records. Backups containing new adjustment types require v2.1 or later; older app versions do not understand them.
