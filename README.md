@@ -1,22 +1,28 @@
-# Ledger — personal finance tracker
+# Ledger v2 — personal finance tracker
 
-A standalone, responsive browser app. No dependencies, backend, build, login or analytics. All entries are stored in localStorage in the browser. No data is sent by the app.
+A standalone, local-first web application. No dependencies, external scripts, bank connections or backend.
 
-## Deploy to GitHub Pages
-1. Create a repository, e.g. `personal-finance`.
-2. Upload `index.html` and this README into the root of the default `main` branch. Do not upload your personal setup or backup JSON files.
-3. Open repository Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save.
-4. Visit the site shown in Pages. From Backup & setup, import your private setup file locally if you have one.
+## Deploy or update GitHub Pages
 
-You may also open index.html locally, though localStorage behavior for file:// URLs varies by browser. For reliable local testing run `python -m http.server 8000` in this folder and open http://localhost:8000.
+1. Export a JSON backup from your current Ledger app before upgrading.
+2. Extract the release ZIP. Replace the repository's `index.html` and optionally its `README.md` with these files. Keep the same repository URL to preserve browser storage.
+3. Commit the changes. In Settings → Pages, publish the main branch from the root if not already configured.
+4. Open the site and refresh. Existing v1 data migrates in the same local-storage key. Check account roles under Accounts; v1 Maya is inferred as emergency, Landbank as salary, locked accounts as investments, others as operating. Add missing accounts manually.
+5. For a new installation only, import your separately supplied private v2 setup JSON under Backup & setup. Import replaces all local records. Never upload private JSON to GitHub.
 
-## Record your finances
-- Enter opening balances once. They are a snapshot; do not enter past transactions already reflected in them. Start recording immediately after the snapshot, or update the opening balances to your actual starting-day balances before recording transactions.
-- Record salaries and bank interest as income; spending, SSS, PhilHealth and tax as expenses. Record MP2 and Pag-IBIG Regular contributions as transfers from your bank to the corresponding savings account. Do not double-count bank withdrawals: transfer to Cash on hand first, then record cash expenses from that account.
-- Use the optional budget month to assign advance rent to the month it covers. Actual account balances and cash-flow dates follow payment dates. If a payment is already in your opening balance, do not record it again.
-- Budget and goals are editable recurring planning assumptions, not historical monthly snapshots. The flexible pool covers all expense categories without individual budgets (including occasional spending), so interpret overspending in context.
-- Dashboard asset balances are current, even when viewing historical monthly transactions. Interest and dividends are not automatically accrued. Record actual credits manually. MP2 balance is not a forecast.
-- Set emergency and operating targets separately. The emergency progress estimate is current liquid assets less the operating target, not a bank restriction. Reserve additional cash for known bills or taxes as needed.
-- Export JSON backups regularly, including before clearing browser data or changing devices. CSV export covers all transactions. Restore replaces current records. Keep backups private: they contain unencrypted data. Browser data does not automatically sync across devices or URLs. There is no encryption, authentication, or automatic connection to banks.
+## Workflow
 
-The GitHub Pages site serves only the application code. Never commit personal data or backups. Anyone with access to your browser profile can potentially access local records.
+- Home shows remaining flexible budget, commitments and goal progress, not bank balances. This is a budget figure, not a guarantee of available cash. Account balances are masked until revealed.
+- Record expenses by category; use Budget month for advance rent or other period attribution. Fixed-category overspending reduces flexible budget. Budgets repeat each month. Edit the plan or add a category as needed.
+- Record internal transfers using both accounts. Transfer fees are expenses. Contributions to locked accounts are transfers, not personal consumption.
+- Record actual net bank interest or dividends using the account and credited date; optionally assign the earning month. Never duplicate interest already included in opening balances.
+- Work advances reduce bank cash but not the personal budget. Match each repayment to its claim; default destination is the salary account. Split a combined deposit into linked repayment entries. Claims can be marked submitted/processing/denied/closed. Status is descriptive: outstanding amounts are calculated from payments, and a denied claim remains outstanding until reconciled manually (delete/reclassify after reviewing linked repayments).
+- Recurring templates: fill the transaction form and use Save current form as recurring template below history. Use a saved template and review the date before saving; no automatic entries or bank payments.
+- Separate savings goals in one bank can be represented by separate ledger accounts. Set emergency roles only on protected balances; opening balances must not duplicate money. Emergency coverage counts those accounts only. Transfers do not physically move money at the bank.
+- Analytics provides selected-month interest, cash flow and contribution totals. Actual MP2 dividends can be entered separately. No automated interest calculation.
+
+## Privacy and limitations
+
+Local storage is device/browser/origin-specific and not encrypted. Masking balances is visual privacy only. Back up regularly, keep exports private, and avoid clearing site data. No automatic syncing, alerts, bank reconciliation, or scheduled payments. The app does not enforce fund restrictions or prevent all overdrafts. Opening balances are a snapshot; record only transactions not already included. Review the provisional SSS and PhilHealth budget amounts yourself.
+
+V2 backups are not compatible with v1. Preserve the original v1 export if you need to roll back. Existing v1 interest entries remain recorded as income; new interest entries should use the dedicated type. The original expense categories and transactions are preserved. The private setup is not part of the public release.
